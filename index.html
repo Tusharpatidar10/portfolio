@@ -725,7 +725,7 @@ DSA
                     const data = JSON.parse(raw);
                     document.querySelectorAll('[data-editable]').forEach(el => {
                         const key = el.getAttribute('data-editable');
-                        if (data[key]) {
+                        if (typeof data[key] === 'string' && !/tele[\s-]*call|telli[\s-]*call|futwork/i.test(data[key])) {
                             el.innerText = data[key];
                         }
                     });
